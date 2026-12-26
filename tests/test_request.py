@@ -65,6 +65,21 @@ class TestRequest(testtools.TestCase):
             self.assertRaises(phue.PhueException,
                               phue.Bridge, ip="10.0.0.0")
 
+    def test_rules(self):
+        bridge = phue.Bridge(ip="10.0.0.0", username="username")
+        rule = {'name': 'Button', 'conditions': [], 'actions': []}
+        with mock.patch.object(bridge, 'request') as request:
+            self.assertEqual(bridge.get_rule(), request.return_value)
+            request.assert_called_once_with('GET', '/api/username/rules')
+            bridge.get_rule(3)
+            request.assert_called_with('GET', '/api/username/rules/3')
+            bridge.create_rule(rule)
+            request.assert_called_with('POST', '/api/username/rules', rule)
+            bridge.set_rule(3, {'status': 'disabled'})
+            request.assert_called_with('PUT', '/api/username/rules/3', {'status': 'disabled'})
+            bridge.delete_rule(3)
+            request.assert_called_with('DELETE', '/api/username/rules/3')
+
 
 class TestLights(testtools.TestCase):
 
