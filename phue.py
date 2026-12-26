@@ -1225,6 +1225,21 @@ class Bridge(object):
         except:
             logger.debug("Unable to delete scene with ID {0}".format(scene_id))
 
+    def get_rule(self, rule_id=None):
+        path = '/api/' + self.username + '/rules'
+        if rule_id is not None:
+            path += '/' + str(rule_id)
+        return self.request('GET', path)
+
+    def create_rule(self, rule):
+        return self.request('POST', '/api/' + self.username + '/rules', rule)
+
+    def set_rule(self, rule_id, attributes):
+        return self.request('PUT', '/api/' + self.username + '/rules/' + str(rule_id), attributes)
+
+    def delete_rule(self, rule_id):
+        return self.request('DELETE', '/api/' + self.username + '/rules/' + str(rule_id))
+
     # Schedules #####
     def get_schedule(self, schedule_id=None, parameter=None):
         if schedule_id is None:
